@@ -20,9 +20,10 @@ fn print_top_three_id_sum(input: &String) {
         });
     }
     id_stats.sort();
-    id_stats.reverse();
 
-    println!("{}", id_stats[0].id * id_stats[1].id * id_stats[2].id);
+    println!("Smallest: {}", id_stats[0].id * id_stats[1].id * id_stats[2].id);
+    id_stats.reverse();
+    println!("Biggest: {}", id_stats[0].id * id_stats[1].id * id_stats[2].id);
 }
 
 fn main() {
@@ -32,7 +33,7 @@ fn main() {
             .trim_end()
             .to_string();
 
-        println!("Part 1: {}:", file);
+        println!("{}:", file);
         print_top_three_id_sum(&input);
     }
 }
