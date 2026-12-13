@@ -48,17 +48,17 @@ fn get_waypoint_given_distance_from_loc(loc: &char, dist: &usize, color_indexes:
 
 /// gets next best waypoint available i.e. one with biggest distance from the current
 /// loc and still has count > 0
-fn get_next_best_available_waypoint(loc: &char, color_counts: &HashMap<char, usize>, color_indexes: &HashMap<char, usize>) -> char {
+fn get_next_best_available_waypoint(loc: &char, color_counts: &HashMap<char, usize>, color_indexes: &HashMap<char, usize>) -> (char, usize) {
     let mut next_best: usize = 5;
     while next_best > 0 {
         let next_best_color: char = get_waypoint_given_distance_from_loc(&loc, &next_best, &color_indexes);
         if color_counts[&next_best_color] > 0 {
-            return next_best_color;
+            return (next_best_color, next_best);
         }
         next_best -= 1;
     }
     // fallback
-    return *loc;
+    return (*loc, next_best);
 }
 
 fn print_optimal_arrangements(programs: &String, color_indexes: &HashMap<char, usize>) {
@@ -85,8 +85,13 @@ fn print_optimal_arrangements(programs: &String, color_indexes: &HashMap<char, u
         *color_counts.entry(loc).or_insert(0) -= 1;
 
         while remaining_waypoints > 0 {
-            // TODO: get next best available waypoint, update distance and loc with it
+            // get next best available waypoint, update distance and loc with it
+            let (waypoint_color, waypoint_dist) = get_next_best_available_waypoint(&loc, &color_counts, &color_indexes);
+            println!("going from {} to {} for dist {}", loc, waypoint_color, waypoint_dist);
+            loc = waypoint_color;
+            distance += waypoint_dist;
             remaining_waypoints -= 1;
+            *color_counts.entry(loc).or_insert(0) -= 1;
         }
 
         println!("{}", distance);
@@ -102,7 +107,8 @@ fn main() {
     color_indexes.insert('b', 4);
     color_indexes.insert('v', 5);
 
-    for &file in &["test.txt", "input.txt"] {
+    //for &file in &["test.txt", "input.txt"] {
+    for &file in &["test.txt"] {
         let input = std::fs::read_to_string(format!("day02/{}", file))
             .expect(&format!("Failed to read file: {}", file))
             .trim_end()
