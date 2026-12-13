@@ -22,11 +22,26 @@ fn print_distances(programs: &String, color_indexes: &HashMap<char, usize>) {
     }
 }
 
-//fn get_lowest_waypoint(
+/// returns the waypoint with the lowest index that has a nonzero count
+fn get_lowest_waypoint(color_counts: &HashMap<char, usize>, color_indexes: &HashMap<char, usize>) -> char {
+    let mut lowest_waypoint: char = 'v';
+    for (color, index) in color_indexes {
+        if index < &color_indexes[color] && color_counts[color] > 0 {
+            lowest_waypoint = *color;
+        }
+    }
+    return lowest_waypoint;
+}
 
 fn print_optimal_arrangements(programs: &String, color_indexes: &HashMap<char, usize>) {
     for program in programs.lines() {
         let mut color_counts: HashMap<char, usize> = HashMap::new();
+        color_counts.insert('r', 0);
+        color_counts.insert('o', 0);
+        color_counts.insert('y', 0);
+        color_counts.insert('g', 0);
+        color_counts.insert('b', 0);
+        color_counts.insert('v', 0);
 
         let waypoints: Vec<char> = program.chars().collect();
 
@@ -36,8 +51,8 @@ fn print_optimal_arrangements(programs: &String, color_indexes: &HashMap<char, u
 
         let mut distance: usize = 0;
         let mut remaining_waypoints: usize = waypoints.len() - 1;
-        // TODO: Set loc to the "lowest" waypoint found
-        //let mut loc: char = 'r';
+        // Set loc to the "lowest" waypoint found
+        let mut loc: char = get_lowest_waypoint(&color_counts, &color_indexes);
         // TODO: Decrement the found lowest waypoints color count
 
         while remaining_waypoints > 0 {
