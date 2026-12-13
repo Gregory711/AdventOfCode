@@ -33,6 +33,34 @@ fn get_lowest_waypoint(color_counts: &HashMap<char, usize>, color_indexes: &Hash
     return lowest_waypoint;
 }
 
+/// gets the waypoint with the provided distance away from the current waypoint based
+/// on provided color indexes
+fn get_waypoint_given_distance_from_loc(loc: &char, dist: &usize, color_indexes: &HashMap<char, usize>) -> char {
+    let index_at_dist: usize = (color_indexes[loc] + dist) % color_indexes.len();
+    for (color, index) in color_indexes {
+        if *index == index_at_dist {
+            return *color;
+        }
+    }
+    // fallback
+    return 'r';
+}
+
+/// gets next best waypoint available i.e. one with biggest distance from the current
+/// loc and still has count > 0
+fn get_next_best_available_waypoint(loc: &char, color_counts: &HashMap<char, usize>, color_indexes: &HashMap<char, usize>) -> char {
+    let mut next_best: usize = 5;
+    while next_best > 0 {
+        let next_best_color: char = get_waypoint_given_distance_from_loc(&loc, &next_best, &color_indexes);
+        if color_counts[&next_best_color] > 0 {
+            return next_best_color;
+        }
+        next_best -= 1;
+    }
+    // fallback
+    return *loc;
+}
+
 fn print_optimal_arrangements(programs: &String, color_indexes: &HashMap<char, usize>) {
     for program in programs.lines() {
         let mut color_counts: HashMap<char, usize> = HashMap::new();
@@ -53,7 +81,8 @@ fn print_optimal_arrangements(programs: &String, color_indexes: &HashMap<char, u
         let mut remaining_waypoints: usize = waypoints.len() - 1;
         // Set loc to the "lowest" waypoint found
         let mut loc: char = get_lowest_waypoint(&color_counts, &color_indexes);
-        // TODO: Decrement the found lowest waypoints color count
+        // Decrement the found lowest waypoints color count
+        *color_counts.entry(loc).or_insert(0) -= 1;
 
         while remaining_waypoints > 0 {
             // TODO: get next best available waypoint, update distance and loc with it
