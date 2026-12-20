@@ -54,6 +54,12 @@ fn print_button_press_results_sum(input: &String) {
         }
         screens.extend(newScreens);
     }
+
+    let mut sum: usize = 0;
+    for screen in screens {
+        sum += screen;
+    }
+    println!("Sum: {}", sum);
 }
 
 fn main() {
