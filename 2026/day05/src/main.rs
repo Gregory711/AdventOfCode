@@ -44,18 +44,23 @@ fn print_button_press_results_sum(input: &String, max_iterations: usize) {
     let button_strings: Vec<String> = extract_button_strings(&input);
     let mut screens: HashSet<usize> = HashSet::new();
     screens.insert(0);
+    let mut checked_screens: HashSet<usize> = HashSet::new();
 
     for _ in 0..max_iterations {
         let mut new_screens: Vec<usize> = vec![];
         for screen in &screens {
+            if checked_screens.contains(screen) {
+                continue;
+            }
             for button_string in &button_strings {
                 let new_screen: usize = press_button(&screen, &button_string);
-                if !screens.contains(&new_screen) {
+                if !screens.contains(&new_screen) && new_screen <= 9999 {
                     new_screens.push(new_screen);
                 }
             }
         }
         if new_screens.len() > 0 {
+            checked_screens.extend(screens.clone());
             screens.extend(new_screens);
         } else {
             break;
@@ -78,5 +83,7 @@ fn main() {
 
         println!("Part 1: {}:", file);
         print_button_press_results_sum(&input, 3);
+        println!("Part 2: {}:", file);
+        print_button_press_results_sum(&input, 999);
     }
 }
