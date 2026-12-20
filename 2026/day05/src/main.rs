@@ -40,12 +40,12 @@ fn press_button(screen: &usize, button: &String) -> usize {
     }
 }
 
-fn print_button_press_results_sum(input: &String) {
+fn print_button_press_results_sum(input: &String, max_iterations: usize) {
     let button_strings: Vec<String> = extract_button_strings(&input);
     let mut screens: HashSet<usize> = HashSet::new();
     screens.insert(0);
 
-    for _ in 0..3 {
+    for _ in 0..max_iterations {
         let mut new_screens: Vec<usize> = vec![];
         for screen in &screens {
             for button_string in &button_strings {
@@ -73,6 +73,6 @@ fn main() {
             .to_string();
 
         println!("Part 1: {}:", file);
-        print_button_press_results_sum(&input);
+        print_button_press_results_sum(&input, 3);
     }
 }
