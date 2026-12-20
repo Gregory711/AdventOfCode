@@ -31,8 +31,13 @@ fn press_button(screen: &usize, button: &String) -> usize {
         let mut new_screen: String = screen.to_string();
         new_screen.pop();
         return new_screen.parse().unwrap();
+    } else {
+        if *screen == 0 {
+            return button.parse().unwrap();
+        }
+        let screen_string: String = screen.to_string();
+        return format!("{screen_string}{button}").parse().unwrap();
     }
-    return 0;
 }
 
 fn print_button_press_results_sum(input: &String) {
