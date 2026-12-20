@@ -43,8 +43,22 @@ fn print_min_sequence_lengths_total(input: &String) {
     println!("Total: {}", total);
 }
 
+fn print_giant_barcode_min_sequence_length(input: &String) {
+    let mut barcode: Vec<char> = vec![];
+    for line in input.lines() {
+        barcode.append(&mut line.chars().collect());
+    }
+    //let s: String = barcode.iter().collect();
+    //println!("{}", s);
+    let mut seq_length: usize = 1;
+    while !can_print_sequence(&barcode, seq_length) {
+        seq_length += 1;
+    }
+    println!("Length: {}", seq_length);
+}
+
 fn main() {
-    for &file in &["test1.txt", "input.txt"] {
+    for &file in &["test1.txt", "test2.txt", "input.txt"] {
         let input = std::fs::read_to_string(format!("day04/{}", file))
             .expect(&format!("Failed to read file: {}", file))
             .trim_end()
@@ -52,5 +66,7 @@ fn main() {
 
         println!("Part 1: {}:", file);
         print_min_sequence_lengths_total(&input);
+        println!("Part 2: {}:", file);
+        print_giant_barcode_min_sequence_length(&input);
     }
 }
