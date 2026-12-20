@@ -1,10 +1,10 @@
 use std::collections::HashSet;
 
 fn extract_button_strings(input: &String) -> Vec<String> {
-    let mut raw_button_strings: Vec<&str> = input.split_whitespace().collect();
+    let raw_button_strings: Vec<&str> = input.split_whitespace().collect();
     let mut button_strings: Vec<String> = vec![];
     for raw_button_string in raw_button_strings {
-        let mut button_string: &str = raw_button_string.trim().strip_prefix("[").unwrap().strip_suffix("]").unwrap();
+        let button_string: &str = raw_button_string.trim().strip_prefix("[").unwrap().strip_suffix("]").unwrap();
         button_strings.push(button_string.to_string());
         //println!("Extracted button string: {}", button_string);
     }
@@ -46,13 +46,13 @@ fn print_button_press_results_sum(input: &String) {
     screens.insert(0);
 
     for _ in 0..3 {
-        let mut newScreens: Vec<usize> = vec![];
+        let mut new_screens: Vec<usize> = vec![];
         for screen in &screens {
             for button_string in &button_strings {
-                newScreens.push(press_button(&screen, &button_string));
+                new_screens.push(press_button(&screen, &button_string));
             }
         }
-        screens.extend(newScreens);
+        screens.extend(new_screens);
     }
 
     let mut sum: usize = 0;
