@@ -7,6 +7,17 @@
 // conflict between char found and char already used at that slot then return false, else
 // if make it through entire sequence then return true!
 
+fn print_min_sequence_length(input: &String) {
+}
+
 fn main() {
-    println!("Hello, world!");
+    for &file in &["test1.txt", "input.txt"] {
+        let input = std::fs::read_to_string(format!("day04/{}", file))
+            .expect(&format!("Failed to read file: {}", file))
+            .trim_end()
+            .to_string();
+
+        println!("Part 1: {}:", file);
+        print_min_sequence_length(&input);
+    }
 }
