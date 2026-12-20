@@ -16,6 +16,9 @@ fn press_button(screen: &usize, button: &String) -> usize {
     if button_chars[0] == '*' {
         let a: usize = button.strip_prefix('*').unwrap().parse().unwrap();
         return screen * a;
+    } else if button_chars[0] == '/' {
+        let a: usize = button.strip_prefix('/').unwrap().parse().unwrap();
+        return screen / a;
     }
     return 0;
 }
