@@ -24,6 +24,13 @@ fn press_button(screen: &usize, button: &String) -> usize {
     } else if button_chars[0] == 'o' {
         let oct_string: String = format!("{:o}", screen);
         return oct_string.parse().unwrap();
+    } else if button_chars[0] == 'b' {
+        if *screen <= 9 {
+            return 0;
+        }
+        let mut new_screen: String = screen.to_string();
+        new_screen.pop();
+        return new_screen.parse().unwrap();
     }
     return 0;
 }
