@@ -55,7 +55,11 @@ fn print_button_press_results_sum(input: &String, max_iterations: usize) {
                 }
             }
         }
-        screens.extend(new_screens);
+        if new_screens.len() > 0 {
+            screens.extend(new_screens);
+        } else {
+            break;
+        }
     }
 
     let mut sum: usize = 0;
