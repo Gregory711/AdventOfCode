@@ -1,3 +1,5 @@
+use std::collections::HashSet;
+
 fn extract_button_strings(input: &String) -> Vec<String> {
     let mut raw_button_strings: Vec<&str> = input.split_whitespace().collect();
     let mut button_strings: Vec<String> = vec![];
@@ -9,8 +11,25 @@ fn extract_button_strings(input: &String) -> Vec<String> {
     return button_strings;
 }
 
+fn press_button(screen: &usize, button: &String) -> usize {
+    //
+    return 0;
+}
+
 fn print_button_press_results_sum(input: &String) {
     let button_strings: Vec<String> = extract_button_strings(&input);
+    let mut screens: HashSet<usize> = HashSet::new();
+    screens.insert(0);
+
+    for _ in 0..3 {
+        let mut newScreens: Vec<usize> = vec![];
+        for screen in &screens {
+            for button_string in &button_strings {
+                newScreens.push(press_button(&screen, &button_string));
+            }
+        }
+        screens.extend(newScreens);
+    }
 }
 
 fn main() {
