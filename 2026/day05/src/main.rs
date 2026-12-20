@@ -12,7 +12,11 @@ fn extract_button_strings(input: &String) -> Vec<String> {
 }
 
 fn press_button(screen: &usize, button: &String) -> usize {
-    //
+    let button_chars: Vec<char> = button.chars().collect();
+    if button_chars[0] == '*' {
+        let a: usize = button.strip_prefix('*').unwrap().parse().unwrap();
+        return screen * a;
+    }
     return 0;
 }
 
