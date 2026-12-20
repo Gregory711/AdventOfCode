@@ -49,7 +49,10 @@ fn print_button_press_results_sum(input: &String) {
         let mut new_screens: Vec<usize> = vec![];
         for screen in &screens {
             for button_string in &button_strings {
-                new_screens.push(press_button(&screen, &button_string));
+                let new_screen: usize = press_button(&screen, &button_string);
+                if !screens.contains(&new_screen) {
+                    new_screens.push(new_screen);
+                }
             }
         }
         screens.extend(new_screens);
